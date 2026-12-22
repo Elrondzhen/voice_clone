@@ -1,0 +1,2 @@
+-r requirements-runtime.txt
+gradio==5.50.0

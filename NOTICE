@@ -1,0 +1,18 @@
+Hillsmodel 1.2 — local desktop and web voice conversion
+
+Based on MeanVC2: Robust Low-Latency Streaming Zero-Shot Voice Conversion,
+Guobin Ma et al., ASLP@NPU and collaborators.
+Upstream: https://github.com/ASLP-lab/MeanVC2
+Source snapshot: 13acf84c1bf135ea5edad9c245b345289b06b33e
+Paper: https://arxiv.org/abs/2606.09050
+Upstream README identifies Apache License 2.0; see LICENSE.
+
+Hillsmodel modifications: desktop and web frontends, speaker library,
+reference processing, offline and streaming inference, runtime caching,
+training/validation fixes, packaging and tests. See docs/changelog.md.
+This is an independent derivative, not an official ASLP release.
+
+Upstream acknowledgements include F5-TTS, Vocos, WavLM, ECAPA-TDNN,
+WeNet, s3prl, FunASR and Emilia. Retain third-party notices in source.
+The code license does not grant redistribution rights for external weights,
+recordings, branding, or separately supplied binaries such as FFmpeg.
