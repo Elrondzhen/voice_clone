@@ -1,8 +1,12 @@
-# Hillsmodel 1.2
+# Hillsmodel 1.3
 
 [English](README.en.md) · [安装与打包](docs/installation.md) · [模型准备](ckpts/README.md) · [性能测试](docs/performance.md) · [更新记录](docs/changelog.md)
 
 基于 [ASLP-lab/MeanVC2](https://github.com/ASLP-lab/MeanVC2) 的本地语音转换工具。以实时响应和声音连续性为先。主界面是 Windows 原生小窗口，另提供仅监听本机的网页界面。本仓库是独立衍生项目，不是上游官方发行版。
+
+## 1.3 小窗口 Lite
+
+程序与模型分离。首次启动选择「模型管理」→「导入旧版目录」，指向含 `ckpts/` 和 `preprocess/` 的安装根目录即可复用旧权重。也可从上游下载公开模型后手动补齐音色权重。Lite 不含 FFmpeg，建议使用 WAV。详见[模型管理](ckpts/README.md)。
 
 ## 开始使用
 

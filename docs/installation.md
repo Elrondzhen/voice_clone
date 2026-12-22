@@ -32,3 +32,16 @@ ISCC.exe packaging/hillsmodel_native.iss
 Web 版改用 `build_web.sh`、`hillsmodel_web.iss`。也可用 `python -I packaging/build.py native`。`PYTHON` 可指定构建解释器，`FFMPEG_DIR` 指定同时含两个 exe 的目录；不指定时查 PATH。`--check` 仅检查资源存在且非空。构建生成 `build/` 和 `dist/`，Inno 输出到 `installer/`。若已有同名产物，先移到其他目录备份，避免丢失用户数据。请勿在打包目录内运行并留下测试数据后再制作安装包。
 
 **发行前**确认模型、依赖、图标和 FFmpeg 的分发授权与附带声明，使用可信发布渠道并测试干净安装。构建脚本默认复制七个权重和 FFmpeg，构建成功不代表取得分发许可。不将大文件提交 Git；发布前核对平台单附件大小限制。
+
+## Lite 小窗口版（不含模型及 FFmpeg）
+
+在同样的构建环境运行以下命令，Lite 构建无需预装模型和 FFmpeg：
+
+```bash
+bash packaging/build_native.sh --lite --check
+bash packaging/build_native.sh --lite
+ISCC.exe packaging/hillsmodel_lite.iss
+python -I tests/test_model_manager.py
+```
+
+目录为 `dist-lite/HillsmodelNative`，安装包为 `installer/HillsmodelSetup-1.3-Lite.exe`。首次启动请使用[模型管理](../ckpts/README.md)。Lite 与完整版使用相同 AppId，升级前请备份音色库和自定义权重。不要直接把同一目录下的构建测试数据加入发布包。

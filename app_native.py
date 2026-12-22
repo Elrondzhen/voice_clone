@@ -41,6 +41,7 @@ class NativeUI:
         self._build_convert_tab()
         self._build_realtime_tab()
         self._build_settings_tab()
+        self._build_models_tab()
 
         self._poll_rt()
         root.protocol("WM_DELETE_WINDOW", self._on_close)
@@ -70,6 +71,56 @@ class NativeUI:
     def _finish(self, result, on_done):
         BUSY["flag"] = False
         on_done(result)
+
+    def _build_models_tab(self):
+        import model_manager as models
+        import webbrowser
+        tab = ttk.Frame(self.nb, padding=10)
+        self.nb.add(tab, text='模型管理')
+        ttk.Label(tab, text='已有旧版？选择包含 ckpts 和 preprocess 的安装目录即可导入。\n首次使用可下载 5 个公开模型，音色权重需从上游另行获取。', wraplength=460).pack(anchor='w')
+        summary = tk.Text(tab, height=10, wrap='word', state='disabled')
+        summary.pack(fill='x', pady=8)
+        self._status(summary, models.report())
+        if '缺失' in summary.get('1.0', 'end') or '异常' in summary.get('1.0', 'end'):
+            self.nb.select(tab)
+        progress = tk.StringVar(value='启动时仅检查文件大小。可手动校验 SHA256。')
+        ttk.Label(tab, textvariable=progress, wraplength=450).pack(anchor='w', pady=6)
+
+        def run(action):
+            if BUSY['flag']:
+                return
+            source = None
+            if action == 'folder':
+                source = filedialog.askdirectory(title='选择旧安装目录')
+            elif action == 'file':
+                source = filedialog.askopenfilename(filetypes=[('模型文件', '*.zip *.pth *.pt *.safetensors')])
+            if source == '':
+                return
+            if action != 'verify' and not messagebox.askokcancel('模型管理', '将补齐缺失文件并替换与官方适配版本不一致的同名文件。自定义权重请先备份。继续？'):
+                return
+            progress.set('正在检查…')
+
+            @app.exclusive(app.BUSY_MSG)
+            def work():
+                if action == 'verify':
+                    return models.report(verify=True), '校验完成'
+                result = models.install(source, progress=lambda text: self.root.after(0, progress.set, text))
+                return models.report(), result + ' 如已加载过模型，请重启。'
+
+            def finish(result):
+                if isinstance(result, tuple):
+                    info, msg = result
+                else:
+                    info, msg = models.report(), str(result)
+                self._status(summary, info)
+                progress.set(msg)
+
+            self._run_bg(work, finish)
+
+        for title, action in [('校验所有文件', 'verify'), ('下载 / 继续下载公开模型', 'download'),
+                              ('导入旧版目录', 'folder'), ('导入 ZIP 或单个权重', 'file')]:
+            ttk.Button(tab, text=title, command=lambda a=action: run(a)).pack(fill='x', pady=3)
+        ttk.Button(tab, text='打开上游 WavLM 微调权重下载页', command=lambda: webbrowser.open(models.DRIVE)).pack(fill='x', pady=3)
 
     def _browse(self, var):
         p = filedialog.askopenfilename(

@@ -1,8 +1,12 @@
-# Hillsmodel 1.2
+# Hillsmodel 1.3
 
 [中文](README.md) · [Model layout](ckpts/README.md) · [Architecture](docs/architecture.md)
 
 An independent desktop and local web voice conversion application based on [ASLP-lab/MeanVC2](https://github.com/ASLP-lab/MeanVC2). Real-time responsiveness takes priority over extra processing. The default desktop UI uses Tkinter, not a browser. Output is mono 16 kHz.
+
+## Native Lite
+
+Version 1.3 adds a desktop model manager. Import a previous installation directory, a ZIP with the documented paths, or an individual checkpoint. Lite excludes weights and FFmpeg. Downloads of the five public models can resume; the fine-tuned speaker model is a separate manual download. The CLI exits with status 1 while required files are missing. See [model setup](ckpts/README.md).
 
 ## Windows quick start
 

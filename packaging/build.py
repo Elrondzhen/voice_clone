@@ -21,14 +21,19 @@ WEIGHTS = [
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target', choices=['native', 'web'])
+    parser.add_argument('--lite', action='store_true', help='Native build without model weights or FFmpeg')
     parser.add_argument('--check', action='store_true', help='Check resources only')
     args = parser.parse_args()
     web = args.target == 'web'
     name = 'Hillsmodel' if web else 'HillsmodelNative'
-    dest = ROOT / 'dist' / name
-    work = ROOT / 'build' / args.target
-    resources = {rel: ROOT / rel for rel in WEIGHTS + ['assets/hillsmodel.ico', 'assets/hillsmodel.png', 'LICENSE', 'NOTICE']}
-    for tool in ('ffmpeg.exe', 'ffprobe.exe'):
+    if web and args.lite:
+        parser.error('--lite is only supported for native')
+    dist = 'dist-lite' if args.lite else 'dist'
+    dest = ROOT / dist / name
+    work = ROOT / 'build' / ('lite' if args.lite else args.target)
+    weights = [] if args.lite else WEIGHTS
+    resources = {rel: ROOT / rel for rel in weights + ['assets/hillsmodel.ico', 'assets/hillsmodel.png', 'LICENSE', 'NOTICE']}
+    for tool in (() if args.lite else ('ffmpeg.exe', 'ffprobe.exe')):
         src = shutil.which(tool, path=os.getenv('FFMPEG_DIR') or None)
         if not src:
             parser.error(f'{tool} not found. Set FFMPEG_DIR to the bin directory.')
@@ -43,8 +48,8 @@ def main():
         parser.error(f'Move {dest} out of dist before rebuilding to preserve any local files.')
     work.mkdir(parents=True, exist_ok=True)
     cmd = [sys.executable, '-I', '-m', 'PyInstaller', '--onedir', '--name', name,
-           '--console' if web else '--windowed', '--icon', 'assets/hillsmodel.ico',
-           '--distpath', 'dist', '--workpath', str(work), '--specpath', str(work),
+           '--console' if web else '--windowed', '--icon', str(ROOT / 'assets/hillsmodel.ico'),
+           '--distpath', dist, '--workpath', str(work), '--specpath', str(work),
            '--runtime-hook', str(ROOT / 'packaging/rthook_jit_source.py'), '--collect-data', 's3prl']
     for rel in ('runtime/src', 'src/config'):
         for file in (ROOT / rel).glob('*.py' if rel == 'runtime/src' else '*.json'):

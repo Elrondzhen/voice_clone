@@ -50,6 +50,8 @@ wandb/
 /val/
 *.log
 *.tmp
+*.part
+SHA256SUMS.txt
 # Distributions and tools
 /build/
 /dist*/

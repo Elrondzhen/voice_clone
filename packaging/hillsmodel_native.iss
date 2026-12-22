@@ -4,14 +4,14 @@
 [Setup]
 AppName=Hillsmodel
 AppId=HillsmodelNative
-AppVersion=1.2
+AppVersion=1.3
 AppPublisher=Hillsmodel
 DefaultDirName={localappdata}\HillsmodelNative
 DefaultGroupName=Hillsmodel
 UninstallDisplayIcon={app}\HillsmodelNative.exe
 UninstallDisplayName=Hillsmodel 实时变声器（小窗口版）
 OutputDir=..\installer
-OutputBaseFilename=HillsmodelSetup-1.2-Native
+OutputBaseFilename=HillsmodelSetup-1.3-Native
 SetupIconFile=..\assets\hillsmodel.ico
 Compression=lzma2/fast
 SolidCompression=yes

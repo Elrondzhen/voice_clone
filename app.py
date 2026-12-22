@@ -510,7 +510,7 @@ def delete_voice(voice_id: str):
 # ---------------------------------------------------------------------------
 # 业务：文件转换
 # ---------------------------------------------------------------------------
-FILE_DEFAULT = '120ms' if os.path.isfile(MODEL_PATHS['120ms']['ckpt']) else '40ms'
+FILE_DEFAULT = '40ms' if (os.path.isfile(MODEL_PATHS['40ms']['ckpt']) and not os.path.isfile(MODEL_PATHS['120ms']['ckpt'])) else '120ms'
 
 
 @exclusive((None, BUSY_MSG))

@@ -4,14 +4,14 @@
 
 [Setup]
 AppName=Hillsmodel
-AppVersion=1.2
+AppVersion=1.3
 AppPublisher=Hillsmodel
 DefaultDirName={localappdata}\Hillsmodel
 DefaultGroupName=Hillsmodel Web
 UninstallDisplayIcon={app}\Hillsmodel.exe
 UninstallDisplayName=Hillsmodel 实时变声器
 OutputDir=..\installer
-OutputBaseFilename=HillsmodelSetup-1.2-Web
+OutputBaseFilename=HillsmodelSetup-1.3-Web
 SetupIconFile=..\assets\hillsmodel.ico
 Compression=lzma2/fast
 SolidCompression=yes
